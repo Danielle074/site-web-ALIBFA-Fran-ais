@@ -182,44 +182,75 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!--  SERVICES – 4 cartes                                     -->
-    <!-- ========================================================= -->
-    <section class="py-16 px-4 bg-senary">
-      <div class="container mx-auto max-w-6xl">
-        <div class="text-center mb-12">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium tracking-wider uppercase mb-4">
-            Nos services
-          </span>
-          <h2 class="text-3xl md:text-5xl font-bold text-primary">
-            Principaux domaines de services
-          </h2>
-          <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-            Des prestations sur mesure pour rétablir la conformité et réduire les risques
-          </p>
-        </div>
+<!-- ========================================================= -->
+<!--  SERVICES – version améliorée avec tes couleurs           -->
+<!-- ========================================================= -->
+<section class="py-24 px-6 md:px-12 relative overflow-hidden" style="background: linear-gradient(135deg, var(--color-senary) 0%, var(--color-quinary) 100%);">
+  <!-- Effets décoratifs -->
+  <div class="absolute top-0 right-0 w-96 h-96 rounded-full opacity-5" style="background-color: var(--color-primary);"></div>
+  <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full opacity-5" style="background-color: var(--color-primary);"></div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div
-            v-for="(service, index) in services"
-            :key="index"
-            class="bg-white p-6 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 group border-t-4"
-            :style="{ borderTopColor: service.color }"
-          >
-            <i :class="service.icon" class="text-5xl mb-3 group-hover:scale-110 transition-transform duration-300 block" :style="{ color: service.color }"></i>
-            <h3 class="text-xl font-semibold text-primary group-hover:text-secondary transition-colors duration-300">
-              {{ service.title }}
-            </h3>
-            <p class="text-gray-600 text-sm mt-2 leading-relaxed">
-              {{ service.desc }}
-            </p>
-            <div class="mt-4 text-xs text-primary/60">
-              <span class="font-medium">Objectif :</span> {{ service.objective }}
-            </div>
+  <div class="max-w-7xl mx-auto text-center relative z-10">
+    <div class="mb-12">
+      <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-wider mb-4" style="background-color: rgba(41, 45, 108, 0.1); color: var(--color-primary);">
+        NOS SERVICES
+      </span>
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-4" style="color: var(--color-primary);">
+        Principaux domaines de services
+      </h2>
+      <div class="w-20 h-1 mx-auto rounded-full" style="background-color: var(--color-primary);"></div>
+      <p class="text-gray-600 mt-6 max-w-2xl mx-auto">
+        Des prestations sur mesure pour rétablir la conformité et réduire les risques
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <!-- Carte service -->
+      <div v-for="(card, index) in serviceCards" :key="index" class="group cursor-pointer" @click="openServiceCard(card)">
+        <div class="relative h-80 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group-hover:-translate-y-3">
+          <!-- Image -->
+          <img :src="card.img" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+          <!-- Overlay avec dégradé -->
+          <div class="absolute inset-0" style="background: linear-gradient(to top, var(--color-primary) 0%, transparent 50%);"></div>
+          <!-- Contenu -->
+          <div class="absolute bottom-0 left-0 right-0 p-6 text-left z-10">
+            <div class="text-4xl font-bold text-white/30 mb-2">{{ String(index + 1).padStart(2, '0') }}</div>
+            <h3 class="text-2xl font-bold text-white mb-2 drop-shadow-lg">{{ card.title }}</h3>
+            <div class="w-12 h-0.5 rounded-full mb-3" style="background-color: var(--color-secondary);"></div>
+            <p class="text-white/80 text-sm">{{ card.shortDescription }}</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+
+  <!-- Modal Service -->
+  <transition name="fade">
+    <div v-if="selectedService" class="fixed inset-0 bg-black/10 bg-opacity-60 flex items-center justify-center z-50 p-4" @click.self="selectedService = null">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden relative animate-scaleIn">
+        <div class="relative h-48 overflow-hidden">
+          <img :src="selectedService.img" class="w-full h-full object-cover" />
+          <div class="absolute inset-0" style="background: linear-gradient(135deg, var(--color-primary) 0%, transparent 100%);"></div>
+          <button @click="selectedService = null" class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/30 transition text-xl">
+            ✕
+          </button>
+        </div>
+        <div class="p-8">
+          <h3 class="text-3xl font-bold mb-4" style="color: var(--color-primary);">{{ selectedService.title }}</h3>
+          <p class="text-gray-600 mb-6">{{ selectedService.fullDescription }}</p>
+          <ul class="space-y-3">
+            <li v-for="(detail, i) in selectedService.details" :key="i" class="flex items-start gap-3">
+              <svg class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--color-secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-700">{{ detail }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </transition>
+</section>
 
     <!-- ========================================================= -->
     <!--  POURQUOI ALIBFA                                         -->
@@ -444,45 +475,88 @@ const slides = ref<Slide[]>([
   }
 ])
 
-// Services
-interface Service {
-  icon: string
+// ==============================================================
+// SERVICES – DONNÉES POUR LES CARTES STYLE KM360
+// ==============================================================
+// Import des images (à adapter selon tes fichiers)
+// Si tu n'as pas encore d'images, tu peux utiliser des placeholders ou des couleurs unies.
+// Je mets des imports vides pour l'exemple ; remplace par tes propres images.
+import service1 from '@/assets/images/apropos.jpg'
+import service2 from '@/assets/images/contrat.jpg'
+import service3 from '@/assets/images/decouverte.jpg'
+import service4 from '@/assets/images/illustration.jpg'
+
+interface ServiceCard {
+  img: string
   title: string
-  desc: string
-  objective: string
-  color: string
+  shortDescription: string
+  fullDescription: string
+  details: string[]
 }
 
-const services = ref<Service[]>([
+const serviceCards = ref<ServiceCard[]>([
   {
-    icon: 'bx bx-bar-chart-alt-2',
+    img: service1,
     title: 'Audit interne & revue financière',
-    desc: 'Planification complète, tests des transactions, identification des faiblesses et rapports concrets.',
-    objective: 'Identifier ce qui fonctionne et corriger ce qui ne fonctionne pas.',
-    color: '#47B06E'
+    shortDescription: 'Planification complète, tests des transactions, identification des faiblesses et rapports concrets.',
+    fullDescription: 'Nous réalisons des audits internes complets, en examinant vos processus financiers et opérationnels. Nous identifions les lacunes, proposons des corrections et vous aidons à mettre en place des contrôles robustes.',
+    details: [
+      'Planification détaillée des missions d\'audit',
+      'Tests de transactions et évaluation des contrôles',
+      'Rapports clairs avec recommandations concrètes',
+      'Accompagnement dans la mise en œuvre des correctifs'
+    ]
   },
   {
-    icon: 'bx bx-search-alt',
+    img: service2,
     title: 'Suivi de la conformité',
-    desc: 'Cartographie des exigences, évaluation des contrôles et vérification des dossiers.',
-    objective: 'Renforcer la conformité avant l\'arrivée des auditeurs.',
-    color: '#292D6C'
+    shortDescription: 'Cartographie des exigences, évaluation des contrôles et vérification des dossiers.',
+    fullDescription: 'Nous vous aidons à naviguer dans le labyrinthe des exigences réglementaires. Nous cartographions les obligations, évaluons l\'efficacité de vos contrôles internes et renforçons votre dispositif de conformité.',
+    details: [
+      'Identification des référentiels applicables',
+      'Évaluation des contrôles existants',
+      'Proposition de mesures correctives',
+      'Veille réglementaire continue'
+    ]
   },
   {
-    icon: 'bx bx-check-circle',
+    img: service3,
     title: 'Préparation aux audits',
-    desc: 'Évaluation de l\'état de préparation, organisation des pièces justificatives et formation.',
-    objective: 'Aborder chaque audit avec confiance et sérénité.',
-    color: '#7B7FA1'
+    shortDescription: 'Évaluation de l\'état de préparation, organisation des pièces justificatives et formation.',
+    fullDescription: 'Nous vous préparons à affronter les audits externes avec sérénité. Nous évaluons votre état de préparation, organisons vos dossiers justificatifs et formons vos équipes aux bonnes pratiques.',
+    details: [
+      'Audit de préparation (gap analysis)',
+      'Organisation et numérisation des pièces justificatives',
+      'Formation des équipes aux procédures d\'audit',
+      'Simulation d\'audit pour tester votre résilience'
+    ]
   },
   {
-    icon: 'bx bx-error-circle',
+    img: service4,
     title: 'Gestion des risques & conseil',
-    desc: 'Identification des risques, plans de remédiation et rédaction de politiques internes.',
-    objective: 'Transformer la gestion des risques en véritable levier de performance.',
-    color: '#ABD9BC'
+    shortDescription: 'Identification des risques, plans de remédiation et rédaction de politiques internes.',
+    fullDescription: 'Nous transformons la gestion des risques en un véritable levier de performance. Nous identifions les risques clés, élaborons des plans d\'action et rédigeons des politiques internes adaptées à votre organisation.',
+    details: [
+      'Cartographie des risques opérationnels et financiers',
+      'Élaboration de plans de remédiation',
+      'Rédaction de politiques et procédures',
+      'Accompagnement dans la mise en œuvre'
+    ]
   }
 ])
+
+// ==============================================================
+// LOGIQUE DU MODAL
+// ==============================================================
+const selectedService = ref<ServiceCard | null>(null)
+
+const openServiceCard = (card: ServiceCard) => {
+  selectedService.value = card
+}
+
+// ==============================================================
+// AUTRES DONNÉES (inchangées)
+// ==============================================================
 
 // Pourquoi Alibfa
 const pourquoi = ref([
@@ -595,6 +669,30 @@ onBeforeUnmount(() => {
    ============================================================ */
 .carousel-transition {
   transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   TRANSITIONS POUR LE MODAL
+   ============================================================ */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease forwards;
+}
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* ============================================================
